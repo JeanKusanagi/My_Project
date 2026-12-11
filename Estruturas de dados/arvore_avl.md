@@ -6,8 +6,8 @@ Uma **Árvore AVL** é uma árvore binária de busca (BST) **auto-balanceada**. 
 
 ## 1. Características Principais e Regras
 
-* **Fator de Balanço (FB):** Para cada nó da árvore, a diferença de altura entre a subárvore esquerda e a subárvore direita deve ser no máximo **1** em módulo.
-  $$FB = altura(esquerda) - altura(direita)$$
+* **Fator de Balanço (FB):** Para cada nó da árvore, a diferença de altura entre a subárvore esquerda e a subárvore direita deve ser no máximo **1** em módulo.<br>
+  $$FB = altura(esquerda) - altura(direita)$$<br>
   A árvore estará balanceada se, para todos os nós, $FB \in \{-1, 0, 1\}$.
 * **Garantia de Desempenho:** A altura máxima de uma árvore AVL com $n$ nós é limitada a cerca de $1.44 \times \log_2(n)$. Isso garante que o pior caso seja **$O(\log n)$**.
 
