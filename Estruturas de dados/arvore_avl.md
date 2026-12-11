@@ -343,25 +343,12 @@ rotação dupla RL.
  
 ## 5. Os quatro casos de desbalanceamento AVL
 
-  -----------------------------------------------------------------------
-  Caso                    Onde ocorre a inserção  Rotação corretiva
-                          (ou o aumento de        
-                          altura)                 
-  ----------------------- ----------------------- -----------------------
-  LL (Left-Left)          Subárvore esquerda do   Simples à direita
-                          filho esquerdo          
-
-  RR (Right-Right)        Subárvore direita do    Simples à esquerda
-                          filho direito           
-
-  LR (Left-Right)         Subárvore direita do    Dupla: esquerda no
-                          filho esquerdo          filho e direita no nó
-                                                  desbalanceado
-
-  RL (Right-Left)         Subárvore esquerda do   Dupla: direita no filho
-                          filho direito           e esquerda no nó
-                                                  desbalanceado
-  -----------------------------------------------------------------------
+| Caso | Onde ocorre a inserção (ou o aumento de altura) | Rotação corretiva |
+|---|---|---|
+| LL (Left-Left) | Subárvore esquerda do filho esquerdo | Simples à direita |
+| RR (Right-Right) | Subárvore direita do filho direito | Simples à esquerda |
+| LR (Left-Right) | Subárvore direita do filho esquerdo | Dupla: esquerda no filho e direita no nó desbalanceado |
+| RL (Right-Left) | Subárvore esquerda do filho direito | Dupla: direita no filho e esquerda no nó desbalanceado |
 
 **Observação:** durante uma remoção, o desbalanceamento pode propagar-se
 para os ancestrais. Por isso, pode ser necessário realizar rotações em
