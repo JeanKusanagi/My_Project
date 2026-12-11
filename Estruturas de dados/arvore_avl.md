@@ -330,8 +330,7 @@ rotação dupla RL.
 
 ## 4. Resumo das operações
 
------------------------------------------------------------------------
-
+ -----------------------------------------------------------------------
 | Operação | Situação | Balanceamento |
 |---|---|---|
 | Inserir 10 | Criação da raiz | Nenhuma rotação |
@@ -341,8 +340,8 @@ rotação dupla RL.
 | Inserir 25 | Inserção à esquerda de 30 | Nenhuma rotação |
 | Remover 30 | Nó com dois filhos; substituição pelo sucessor 40 | Nenhuma rotação |
 | Remover 10 | Remoção de uma folha; caso RL no nó 20 | Rotação à direita em 40 e, depois, à esquerda em 20 |
-
------------------------------------------------------------------------
+ -----------------------------------------------------------------------
+ 
 ## 5. Os quatro casos de desbalanceamento AVL
 
   -----------------------------------------------------------------------
