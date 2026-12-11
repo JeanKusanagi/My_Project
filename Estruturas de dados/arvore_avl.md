@@ -359,14 +359,6 @@ mais de um nível da árvore.
 Em uma árvore AVL, a altura é `O(log n)`. Consequentemente, as operações
 de busca, inserção e remoção possuem complexidade de tempo:
 
-\[
-`\boxed{O(\log n)}`{=tex}
-\]
-
-\[
-\boxed{O(\log n)}
-\]
-
 $$
 O(\log n)
 $$
