@@ -309,11 +309,11 @@ nova raiz da árvore.
 
 ### Passo 5 --- Verificar o balanceamento final
 
-  Nó     Altura da esquerda   Altura da direita   FB
-  |----:|--------------------:|-------------------:|----:|
-  20 |                     -1 |                  -1 |    0 |
-  40 |                     -1 |                  -1 |    0 |
-  25 |                      0 |                   0 |    0 |
+| Nó | Altura da esquerda | Altura da direita | FB |
+|---:|---:|---:|---:|
+| 20 | -1 | -1 | 0 |
+| 40 | -1 | -1 | 0 |
+| 25 |  0 |  0 | 0 |
 
 Todos os nós estão balanceados.
 
