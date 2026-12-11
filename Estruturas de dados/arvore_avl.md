@@ -330,7 +330,6 @@ rotação dupla RL.
 
 ## 4. Resumo das operações
 
- -----------------------------------------------------------------------
 | Operação | Situação | Balanceamento |
 |---|---|---|
 | Inserir 10 | Criação da raiz | Nenhuma rotação |
