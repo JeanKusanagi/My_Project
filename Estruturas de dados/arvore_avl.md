@@ -221,6 +221,13 @@ sua posição anterior.
   40                      0                  -1   +1
   20                      0                   1   -1
 
+| Nó | Altura da esquerda | Altura da direita | FB |
+|---:|---:|---:|---:|
+| 10 | -1 | -1 |  0 |
+| 25 | -1 | -1 |  0 |
+| 40 |  0 | -1 | +1 |
+| 20 |  0 |  1 | -1 |
+
 Todos os fatores estão no intervalo permitido, `[-1, +1]`.
 
 Portanto, **nenhuma rotação é necessária**.
