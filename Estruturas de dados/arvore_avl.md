@@ -330,31 +330,7 @@ rotação dupla RL.
 
 ## 4. Resumo das operações
 
-  -----------------------------------------------------------------------
-  Operação                Situação                Balanceamento
-  ----------------------- ----------------------- -----------------------
-  Inserir 10              Criação da raiz         Nenhuma rotação
-
-  Inserir 20              Inserção à direita de   Nenhuma rotação
-                          10                      
-
-  Inserir 30              Caso RR no nó 10        Rotação simples à
-                                                  esquerda em 10
-
-  Inserir 40              Inserção à direita de   Nenhuma rotação
-                          30                      
-
-  Inserir 25              Inserção à esquerda de  Nenhuma rotação
-                          30                      
-
-  Remover 30              Nó com dois filhos;     Nenhuma rotação
-                          substituição pelo       
-                          sucessor 40             
-
-  Remover 10              Remoção de uma folha;   Rotação à direita em 40
-                          caso RL no nó 20        e, depois, à esquerda
-                                                  em 20
-  -----------------------------------------------------------------------
+-----------------------------------------------------------------------
 
 | Operação | Situação | Balanceamento |
 |---|---|---|
