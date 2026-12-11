@@ -359,11 +359,12 @@ mais de um nível da árvore.
 Em uma árvore AVL, a altura é `O(log n)`. Consequentemente, as operações
 de busca, inserção e remoção possuem complexidade de tempo:
 
-\[ `\boxed{O(\log n)}`{=tex} \]
+$\[ `\boxed{O(\log n)}`{=tex} \]$
 
 As rotações são operações locais e possuem custo `O(1)` cada. O custo
 total da atualização permanece `O(log n)`, pois pode ser necessário
 percorrer o caminho entre o nó alterado e a raiz.
+
 ---
 
 ## 7. Implementação Completa em Python
