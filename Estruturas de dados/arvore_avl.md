@@ -263,11 +263,11 @@ Após a remoção:
 
 ### Passo 2 --- Verificar o balanceamento
 
-  Nó     Altura da esquerda   Altura da direita   FB
-  ---- -------------------- ------------------- ----
-  25                     -1                  -1    0
-  40                      0                  -1   +1
-  20                     -1                   1   -2
+  Nó     Altura da esquerda   Altura da direita   FB<br>
+  ---- -------------------- ------------------- ----<br>
+  25                     -1                  -1    0<br>
+  40                      0                  -1   +1<br>
+  20                     -1                   1   -2<br>
 
 O nó 20 está desbalanceado:
 
