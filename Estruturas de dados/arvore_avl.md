@@ -214,13 +214,6 @@ sua posição anterior.
 
 ### Passo 3 --- Verificar o balanceamento
 
-  Nó     Altura da esquerda   Altura da direita   FB
-  ---- -------------------- ------------------- ----
-  10                     -1                  -1    0
-  25                     -1                  -1    0
-  40                      0                  -1   +1
-  20                      0                   1   -1
-
 | Nó | Altura da esquerda | Altura da direita | FB |
 |---:|---:|---:|---:|
 | 10 | -1 | -1 |  0 |
@@ -270,11 +263,11 @@ Após a remoção:
 
 ### Passo 2 --- Verificar o balanceamento
 
-  Nó     Altura da esquerda   Altura da direita   FB<br>
-  ---- -------------------- ------------------- ----<br>
-  25                     -1                  -1    0<br>
-  40                      0                  -1   +1<br>
-  20                     -1                   1   -2<br>
+| Nó | Altura da esquerda | Altura da direita | FB |
+|---:|---:|---:|---:|
+| 25 | -1 | -1 |  0 |
+| 40 |  0 | -1 | +1 |
+| 20 | -1 |  1 | -2 |
 
 O nó 20 está desbalanceado:
 
@@ -317,10 +310,10 @@ nova raiz da árvore.
 ### Passo 5 --- Verificar o balanceamento final
 
   Nó     Altura da esquerda   Altura da direita   FB
-  ---- -------------------- ------------------- ----
-  20                     -1                  -1    0
-  40                     -1                  -1    0
-  25                      0                   0    0
+  |----:|--------------------:|-------------------:|----:|
+  20 |                     -1 |                  -1 |    0 |
+  40 |                     -1 |                  -1 |    0 |
+  25 |                      0 |                   0 |    0 |
 
 Todos os nós estão balanceados.
 
