@@ -367,6 +367,10 @@ de busca, inserção e remoção possuem complexidade de tempo:
 \boxed{O(\log n)}
 \]
 
+$$
+O(\log n)
+$$
+
 As rotações são operações locais e possuem custo `O(1)` cada. O custo
 total da atualização permanece `O(log n)`, pois pode ser necessário
 percorrer o caminho entre o nó alterado e a raiz.
