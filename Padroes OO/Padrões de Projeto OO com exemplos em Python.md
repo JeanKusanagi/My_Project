@@ -12,7 +12,7 @@ Os 23 padrões do GoF se dividem em três categorias, conforme o problema que re
 | --- | --- | --- |
 | Criacionais | Como objetos são criados | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
 | Estruturais | Como objetos se compõem | Adapter, Decorator, Facade, Composite, Proxy |
-| Comportamentais | Como objetos se comunicam | Strategy, Observer, Command, State, Template Method, Chain of Responsibility |
+| Comportamentais | Como objetos se comunicam | Chain of Responsibility, Command, Strategy, Observer, State, Template Method |
 
 Python é dinâmico: funções são objetos, há duck typing e módulos já se comportam como singletons. Por isso, alguns padrões ficam mais simples do que em Java ou C++, e os exemplos abaixo aproveitam isso (por exemplo, `abc.ABC` para interfaces e `Callable` no lugar de classes de estratégia).
 
