@@ -219,6 +219,35 @@ class PagamentoAdapter:
 print(PagamentoAdapter(GatewayAntigo()).pagar(19.90))
 ```
 
+### Composite
+
+Trata objetos individuais e composições de objetos de maneira uniforme, formando estruturas em árvore.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Item(ABC):
+    @abstractmethod
+    def tamanho(self) -> int: ...
+
+
+class Arquivo(Item):
+    def __init__(self, nome, kb): self.nome, self.kb = nome, kb
+    def tamanho(self): return self.kb
+
+
+class Pasta(Item):
+    def __init__(self, nome): self.nome, self.filhos = nome, []
+    def adicionar(self, item): self.filhos.append(item); return self
+    def tamanho(self): return sum(f.tamanho() for f in self.filhos)
+
+
+raiz = Pasta("raiz").adicionar(Arquivo("a.txt", 10)).adicionar(
+    Pasta("docs").adicionar(Arquivo("b.pdf", 200)))
+print(raiz.tamanho())  # 210
+```
+
 ### Decorator
 
 Acrescenta responsabilidades a um objeto dinamicamente, sem alterar sua classe. Python tem sintaxe nativa (`@`) para o caso de funções.
@@ -296,35 +325,6 @@ class PedidoFacade:
 PedidoFacade().comprar("Livro", 59.9)
 ```
 
-### Composite
-
-Trata objetos individuais e composições de objetos de maneira uniforme, formando estruturas em árvore.
-
-```python
-from abc import ABC, abstractmethod
-
-
-class Item(ABC):
-    @abstractmethod
-    def tamanho(self) -> int: ...
-
-
-class Arquivo(Item):
-    def __init__(self, nome, kb): self.nome, self.kb = nome, kb
-    def tamanho(self): return self.kb
-
-
-class Pasta(Item):
-    def __init__(self, nome): self.nome, self.filhos = nome, []
-    def adicionar(self, item): self.filhos.append(item); return self
-    def tamanho(self): return sum(f.tamanho() for f in self.filhos)
-
-
-raiz = Pasta("raiz").adicionar(Arquivo("a.txt", 10)).adicionar(
-    Pasta("docs").adicionar(Arquivo("b.pdf", 200)))
-print(raiz.tamanho())  # 210
-```
-
 ### Proxy
 
 Substitui outro objeto para controlar o acesso a ele (carregamento preguiçoso, cache, permissões).
@@ -356,6 +356,77 @@ img.exibir()  # reutiliza a instância
 ## Padrões comportamentais
 
 Esses padrões tratam de algoritmos e da distribuição de responsabilidades entre objetos.
+
+### Chain of Responsibility
+
+Passa uma requisição por uma cadeia de manipuladores até que um deles a trate.
+
+```python
+class Manipulador:
+    def __init__(self, proximo=None):
+        self.proximo = proximo
+
+    def tratar(self, valor):
+        if self.pode_aprovar(valor):
+            return self.aprovar(valor)
+        if self.proximo:
+            return self.proximo.tratar(valor)
+        return f"R$ {valor} rejeitado"
+
+
+class Gerente(Manipulador):
+    def pode_aprovar(self, v): return v <= 1_000
+    def aprovar(self, v): return f"Gerente aprovou R$ {v}"
+
+
+class Diretor(Manipulador):
+    def pode_aprovar(self, v): return v <= 10_000
+    def aprovar(self, v): return f"Diretor aprovou R$ {v}"
+
+
+cadeia = Gerente(Diretor())
+print(cadeia.tratar(500))     # Gerente aprovou R$ 500
+print(cadeia.tratar(5_000))   # Diretor aprovou R$ 5000
+print(cadeia.tratar(50_000))  # R$ 50000 rejeitado
+```
+
+### Command
+
+Transforma uma ação em objeto, permitindo enfileirar, registrar e desfazer operações.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Comando(ABC):
+    @abstractmethod
+    def executar(self): ...
+    @abstractmethod
+    def desfazer(self): ...
+
+
+class Editor:
+    def __init__(self): self.texto = ""
+
+
+class Escrever(Comando):
+    def __init__(self, editor, trecho):
+        self.editor, self.trecho = editor, trecho
+
+    def executar(self): self.editor.texto += self.trecho
+    def desfazer(self): self.editor.texto = self.editor.texto[:-len(self.trecho)]
+
+
+editor, historico = Editor(), []
+for t in ["Olá, ", "mundo!"]:
+    cmd = Escrever(editor, t)
+    cmd.executar()
+    historico.append(cmd)
+
+print(editor.texto)       # Olá, mundo!
+historico.pop().desfazer()
+print(editor.texto)       # Olá,
+```
 
 ### Strategy
 
@@ -408,44 +479,6 @@ loja = Loja()
 loja.inscrever(lambda e: print(f"[Email] {e}"))
 loja.inscrever(lambda e: print(f"[App] {e}"))
 loja.lancar_produto("Teclado mecânico")
-```
-
-### Command
-
-Transforma uma ação em objeto, permitindo enfileirar, registrar e desfazer operações.
-
-```python
-from abc import ABC, abstractmethod
-
-
-class Comando(ABC):
-    @abstractmethod
-    def executar(self): ...
-    @abstractmethod
-    def desfazer(self): ...
-
-
-class Editor:
-    def __init__(self): self.texto = ""
-
-
-class Escrever(Comando):
-    def __init__(self, editor, trecho):
-        self.editor, self.trecho = editor, trecho
-
-    def executar(self): self.editor.texto += self.trecho
-    def desfazer(self): self.editor.texto = self.editor.texto[:-len(self.trecho)]
-
-
-editor, historico = Editor(), []
-for t in ["Olá, ", "mundo!"]:
-    cmd = Escrever(editor, t)
-    cmd.executar()
-    historico.append(cmd)
-
-print(editor.texto)       # Olá, mundo!
-historico.pop().desfazer()
-print(editor.texto)       # Olá,
 ```
 
 ### State
@@ -512,39 +545,6 @@ class RelatorioCSV(Relatorio):
 
 
 RelatorioCSV().gerar()
-```
-
-### Chain of Responsibility
-
-Passa uma requisição por uma cadeia de manipuladores até que um deles a trate.
-
-```python
-class Manipulador:
-    def __init__(self, proximo=None):
-        self.proximo = proximo
-
-    def tratar(self, valor):
-        if self.pode_aprovar(valor):
-            return self.aprovar(valor)
-        if self.proximo:
-            return self.proximo.tratar(valor)
-        return f"R$ {valor} rejeitado"
-
-
-class Gerente(Manipulador):
-    def pode_aprovar(self, v): return v <= 1_000
-    def aprovar(self, v): return f"Gerente aprovou R$ {v}"
-
-
-class Diretor(Manipulador):
-    def pode_aprovar(self, v): return v <= 10_000
-    def aprovar(self, v): return f"Diretor aprovou R$ {v}"
-
-
-cadeia = Gerente(Diretor())
-print(cadeia.tratar(500))     # Gerente aprovou R$ 500
-print(cadeia.tratar(5_000))   # Diretor aprovou R$ 5000
-print(cadeia.tratar(50_000))  # R$ 50000 rejeitado
 ```
 
 ## Conclusão e boas práticas
